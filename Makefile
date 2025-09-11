@@ -8,11 +8,18 @@ SRC = printf/ft_printf.c \
 		printf/ft_puthex.c \
 		printf/ft_putptr.c \
 		libft/ft_split.c \
+		libft/ft_strdup.c \
 		src/main.c \
 		src/parsing_utils.c \
 		src/parsing.c \
 		src/utils/free.c \
-		src/utils/list_utils.c
+		src/utils/list_utils.c \
+		src/sorting/sort_few.c \
+		src/sorting/radix.c \
+		src/operations/push.c \
+		src/operations/rev_rotate.c \
+		src/operations/rotate.c \
+		src/operations/swap.c \
 
 OBJ = $(SRC:.c=.o)
 
