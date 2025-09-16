@@ -6,7 +6,7 @@
 /*   By: ntomas-g <ntomas-g@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 10:45:19 by ntomas-g          #+#    #+#             */
-/*   Updated: 2025/09/11 15:31:08 by ntomas-g         ###   ########.fr       */
+/*   Updated: 2025/09/16 12:11:23 by ntomas-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,19 +23,19 @@ int	check_minmax(char **array, int n, t_stack **a)
 	{
 		if (num_counting(array[i]))
 			return (free_array(array, n), free_list(*a),
-				ft_printf("Error\n"), 0);
+				write(2, "Error\n", 6), 0);
 		num = atol(array[i]);
 		if (num > INT_MAX || num < INT_MIN)
 		{
 			if (i > 0)
 				free_list(*a);
-			return (free_array(array, n), ft_printf("Error\n"), 0);
+			return (free_array(array, n), write(2, "Error\n", 6), 0);
 		}
 		list_init(a, (int)num);
 		i++;
 	}
 	if (!check_dup(a))
-		return (free_array(array, n), free_list(*a), ft_printf("Error\n"), 0);
+		return (free_array(array, n), free_list(*a), write(2, "Error\n", 6), 0);
 	free_array(array, n);
 	return (n);
 }
@@ -53,8 +53,14 @@ int	check_args(char **av)
 			i++;
 		if (ft_isdigit(av[1][i]))
 			n++;
-		if (!ft_isdigit(av[1][i]) && av[1][i] != ' ')
-			return (ft_printf("Error\n"), 0);
+		if (((av[1][i] == '-') || (av[1][i] == '+'))
+			&& ft_isdigit(av[1][i + 1]))
+		{
+			i++;
+			n++;
+		}
+		if (((!ft_isdigit(av[1][i])) && av[1][i] != ' ') && av[1][i])
+			return (write(2, "Error\n", 6), 0);
 		while (av[1][i] != ' ' && av[1][i])
 			i++;
 	}
@@ -78,7 +84,7 @@ int	check_num(int n, char **argv, t_stack **a)
 			if (argv[i][j] < '0' || argv[i][j] > '9')
 			{
 				free_array(argv, n);
-				return (ft_printf("Error\n"), 0);
+				return (write(2, "Error\n", 6), 0);
 			}
 			j++;
 		}
